@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#14171C"/>
+<title>Calcolatore CNP — Regione Incisiva Superiore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#14171C; --card:#1E232B; --ink:#EDEFF2; --ink2:#B4BBC6; --ink3:#828B98;
+  --line:#333A44; --teal:#6FD0CF; --tealBg:#16292B; --tealM:#3E7B7A;
+  --red:#E88A8A; --redBg:#2C1E1E; --redM:#7A4444; --amber:#E6C078; --amberBg:#2A2417;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;color-scheme:dark;line-height:1.5}
+header{background:var(--card);border-bottom:2px solid var(--ink);padding:20px 28px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.eyebrow img{height:50px;width:auto}
+h1{font-family:'EB Garamond',serif;font-size:23px;font-weight:500}
+h1 em{color:var(--ink2);font-style:italic}
+.sub{font-size:11px;color:var(--ink3);margin-top:6px}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.sec{font-family:'EB Garamond',serif;font-size:19px;font-weight:600;margin:32px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.sec:first-child{margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px}
+.ct{font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:16px}
+.lab{font-family:'EB Garamond',serif;font-size:17px}
+.lab small{font-size:11px;color:var(--ink3);margin-left:6px;font-family:'IBM Plex Sans',sans-serif}
+.row{display:flex;align-items:center;gap:14px;margin-top:10px}
+.numwrap{position:relative;flex-shrink:0}
+input[type=number]{width:84px;padding:8px 24px 8px 10px;font-family:'EB Garamond',serif;font-size:23px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:2px;outline:none;text-align:center}
+.numwrap span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:'EB Garamond',serif;color:var(--ink2);pointer-events:none}
+.slid{flex:1}
+input[type=range]{width:100%;accent-color:var(--ink);cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink3);margin-top:3px}
+.note{margin-top:14px;padding:11px 14px;border-radius:2px;font-size:11px}
+.note.amber{background:var(--amberBg);border-left:3px solid var(--amber);color:var(--amber)}
+.note.red{background:var(--redBg);border-left:3px solid var(--red);color:var(--red)}
+.res{border-radius:4px;padding:16px 18px;margin-bottom:14px}
+.res.teal{background:var(--tealBg);border:1px solid var(--tealM);border-left:4px solid var(--teal)}
+.res.red{background:var(--redBg);border:1px solid var(--redM);border-left:4px solid var(--red)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.rh b{font-family:'EB Garamond',serif;font-size:21px;font-weight:500}
+.rr{font-size:10px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.teal .rr{color:var(--teal)} .red .rr{color:var(--red)}
+.val{text-align:center;padding:4px 0 10px}
+.val b{font-family:'EB Garamond',serif;font-size:52px;font-weight:400;line-height:1}
+.val .d{font-family:'EB Garamond',serif;font-size:21px;color:var(--ink2)}
+.teal .val b{color:var(--teal)} .red .val b{color:var(--red)}
+.bar{position:relative;height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.f95,.f80{position:absolute;top:0;bottom:0;border-radius:6px}
+.teal .f95{background:var(--tealM);opacity:.35} .teal .f80{background:var(--tealM);opacity:.85}
+.red .f95{background:var(--redM);opacity:.35} .red .f80{background:var(--redM);opacity:.85}
+.cen{position:absolute;top:-2px;bottom:-2px;width:3px;border-radius:2px;transform:translateX(-50%)}
+.teal .cen{background:var(--teal)} .red .cen{background:var(--red)}
+.brow{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--ink2);margin-top:4px}
+.brow .tag{font-size:9px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--ink3)}
+.brow.op .tag{color:var(--ink)} .brow .v{font-weight:500;color:var(--ink)}
+.warn{margin-top:9px;padding-top:8px;border-top:1px solid var(--redM);font-size:10.5px;color:var(--amber)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:13px 16px;font-size:11px;color:var(--ink2);line-height:1.8}
+.stat b{color:var(--ink)} .stat .h{font-weight:600;color:var(--ink);margin-bottom:5px}
+svg{width:100%;display:block}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th{text-align:left;padding:4px 6px 4px 0;color:var(--ink3);font-weight:600;border-bottom:1px solid var(--line)}
+th:not(:first-child),td:not(:first-child){text-align:right}
+td{padding:7px 6px 7px 0;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+.fbox{font-family:'EB Garamond',serif;font-size:16px;background:var(--bg);padding:10px 14px;border-radius:2px;margin:8px 0}
+.meta{font-size:11.5px;line-height:1.9}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:10px;color:var(--ink3);text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">
+    <img src="data:image/jpeg;base64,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" alt="Logo Università G. d'Annunzio Chieti-Pescara"/>
+    <span>Università degli Studi "G. d'Annunzio" Chieti–Pescara &nbsp;·&nbsp; Odontoiatria e Protesi Dentaria</span>
+  </div>
+  <h1>Calcolatore di inclinazione implantare<br><em>Regione incisiva superiore — CNP come riferimento anatomico</em></h1>
+  <div class="sub">Dataset combinato: n = 276 pazienti · Presente studio (n = 50) + Lasaracina et al., Bioengineering 2025</div>
+</header>
+
+<main id="app"></main>
+
+<script>
+const PLANES = {
+  vpi:{
+    nome:"Piano buccopalatale (VPI)", color:"teal", sub:"VPI — sezione sagittale CBCT",
+    how:"Su sezione sagittale CBCT, angolo tra l'asse del CNP (forame nasopalatino → forame incisivo) e il piano orizzontale di riferimento.",
+    noteType:"amber", input:{min:45,max:90,val:67.9,mu:"μ = 68.8° ± 7.1°"}, range:[40,100],
+    t11:{m:0.854168,b:9.228660,ds:3.8387,r:0.845,r2:0.71},
+    t21:{m:0.844286,b:9.977156,ds:4.8963,r:0.775,r2:0.60},
+    n:274, vizTitle:"Visualizzazione — piano sagittale", vizFoot:"Piano buccopalatale"
+  },
+  mdi:{
+    nome:"Piano mesiodistale (MDI)", color:"red", sub:"MDI — sezione coronale CBCT",
+    how:"La correlazione mesiodistale è moderata (r ≈ 0.58–0.63). Integrare con progettazione protesica e analisi occlusale individuale.",
+    noteType:"red", input:{min:75,max:100,val:87.5,mu:"μ = 87.4° ± 3.0°"}, range:[75,105],
+    t11:{m:0.701809,b:25.224696,ds:2.9285,r:0.578,r2:0.33},
+    t21:{m:0.656770,b:29.495211,ds:2.5258,r:0.631,r2:0.40},
+    n:275, vizTitle:"Visualizzazione — piano frontale", vizFoot:"Piano mesiodistale", warn:true
+  }
+};
+
+const predict=(t,x)=>{const y=t.m*x+t.b;return{c:y,lo80:y-1.2816*t.ds,hi80:y+1.2816*t.ds,lo95:y-1.96*t.ds,hi95:y+1.96*t.ds};};
+
+function svgViz(key,p){
+  const s=p.color==='teal'?'#6FD0CF':'#E0A0A0';
+  return `<svg viewBox="0 0 260 220">
+    <rect width="260" height="220" fill="#1E232B" rx="3"/>
+    <path d="M40 195 Q60 160 90 150 Q130 142 170 150 Q200 160 220 195 Z" fill="#2A313B" stroke="#3A4250"/>
+    <path d="M90 195 Q100 100 130 60 Q160 100 170 195" fill="none" stroke="#3A4250" stroke-dasharray="4 3"/>
+    <line id="${key}-11" stroke="${s}" stroke-width="2" stroke-dasharray="6 3" stroke-linecap="round"/>
+    <line id="${key}-21" stroke="${s}" stroke-width="2" stroke-dasharray="6 3" stroke-linecap="round"/>
+    <line id="${key}-cnp" stroke="#E88A8A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="130" cy="195" r="4" fill="#E88A8A"/>
+    <line x1="14" y1="14" x2="36" y2="14" stroke="#E88A8A" stroke-width="2.5"/>
+    <text x="40" y="18" font-size="9" fill="#B4BBC6">Asse CNP</text>
+    <line x1="14" y1="28" x2="36" y2="28" stroke="${s}" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="40" y="32" font-size="9" fill="#B4BBC6">Asse predetto 1.1 / 2.1</text>
+    <text x="130" y="215" text-anchor="middle" font-size="8.5" fill="#828B98">${p.vizFoot}</text>
+  </svg>`;
+}
+
+function resCard(p,tooth){
+  const t=p['t'+tooth], cls=p.color;
+  const rtxt=cls==='teal'?`r = ${t.r} ✓`:`r = ${t.r} — indicativo`;
+  const warn=p.warn?`<div class="warn">Correlazione moderata (R² = ${t.r2}). Integrare con analisi occlusale e progettazione protesica.</div>`:'';
+  return `<div class="res ${cls}">
+    <div class="rh"><b>Elemento ${tooth==='11'?'1.1':'2.1'}</b><span class="rr">${rtxt}</span></div>
+    <div class="val"><b id="c-${p.key}-${tooth}">—</b><span class="d">°</span></div>
+    <div class="bar"><div class="f95" id="f95-${p.key}-${tooth}"></div><div class="f80" id="f80-${p.key}-${tooth}"></div><div class="cen" id="cen-${p.key}-${tooth}"></div></div>
+    <div class="brow op"><span class="tag">Banda 80% · operativa</span><span class="v"><span id="lo80-${p.key}-${tooth}">—</span> – <span id="hi80-${p.key}-${tooth}">—</span></span></div>
+    <div class="brow"><span class="tag">Intervallo 95% · conservativo</span><span class="v"><span id="lo95-${p.key}-${tooth}">—</span> – <span id="hi95-${p.key}-${tooth}">—</span></span></div>
+    ${warn}
+  </div>`;
+}
+
+function planeBlock(key){
+  const p=PLANES[key]; p.key=key; const i=p.input;
+  return `<div class="sec">${p.nome}</div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="ct">Parametro di input</div>
+        <div class="lab">Inclinazione ${key==='vpi'?'buccopalatale':'mesiodistale'} CNP <small>(${p.sub})</small></div>
+        <div class="row">
+          <div class="numwrap"><input type="number" id="in-${key}" min="${i.min}" max="${i.max}" step="0.1" value="${i.val}"><span>°</span></div>
+          <div class="slid">
+            <input type="range" id="sl-${key}" min="${i.min}" max="${i.max}" step="0.5" value="${i.val}">
+            <div class="scale"><span>${i.min}°</span><span style="color:var(--ink2)">${i.mu}</span><span>${i.max}°</span></div>
+          </div>
+        </div>
+        <div class="note ${p.noteType}">${key==='vpi'?'<b>Come misurare:</b> ':'<b>Nota metodologica:</b> '}${p.how}</div>
+      </div>
+    </div>
+    <div>
+      <div class="ct" style="border:none;color:var(--ink3);margin-bottom:8px">Inclinazione predetta — banda 80% e intervallo 95%</div>
+      ${resCard(p,'11')}${resCard(p,'21')}
+      <div class="stat">
+        <div class="h">Affidabilità del modello — ${key==='vpi'?'piano buccopalatale':'piano mesiodistale'}</div>
+        r(CNP/1.1) = <b>${p.t11.r}</b> · R² = ${p.t11.r2}<br>
+        r(CNP/2.1) = <b>${p.t21.r}</b> · R² = ${p.t21.r2}<br>
+        <span style="color:var(--ink3)">p < 0.001 · n = ${p.n} osservazioni</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function vizSection(){
+  return `<div class="sec">Visualizzazioni schematiche</div>
+  <div class="grid">
+    <div class="card"><div class="ct">${PLANES.vpi.vizTitle}</div>${svgViz('vpi',PLANES.vpi)}</div>
+    <div class="card"><div class="ct">${PLANES.mdi.vizTitle}</div>${svgViz('mdi',PLANES.mdi)}</div>
+  </div>`;
+}
+
+function methodSection(){
+  const reg=[['VPI → 1.1',PLANES.vpi.t11,'teal'],['VPI → 2.1',PLANES.vpi.t21,'teal'],['MDI → 1.1',PLANES.mdi.t11,'red'],['MDI → 2.1',PLANES.mdi.t21,'red']];
+  const rows=reg.map(([n,t,c])=>`<tr><td><b>${n}</b></td><td>${t.m.toFixed(3)}</td><td>${t.b.toFixed(2)}</td><td><b style="color:var(--${c})">${t.r}</b></td><td>${t.ds.toFixed(2)}°</td></tr>`).join('');
+  const desc=[['CNP – VPI','68.8°','7.1°',274],['CNP – MDI','87.4°','3.0°',275],['1.1 – VPI','67.4°','7.2°',274],['2.1 – VPI','67.5°','7.7°',274],['1.1 – MDI','86.8°','3.7°',275],['2.1 – MDI','86.9°','3.4°',275]];
+  const drows=desc.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('');
+  return `<div class="sec">Metodo e parametri</div>
+  <div class="grid">
+    <div>
+      <div class="card"><div class="ct">Dataset combinato</div>
+        <table><tr><th>Studio</th><th>n</th></tr>
+        <tr><td>Presente studio</td><td>50</td></tr>
+        <tr><td>Lasaracina et al., Bioengineering 2025</td><td>226</td></tr>
+        <tr><td><b>Totale</b></td><td><b style="color:var(--teal)">276</b></td></tr></table>
+      </div>
+      <div class="card"><div class="ct">Modello statistico</div>
+        <div class="meta">
+          <div class="fbox">ŷ = m · x + b</div>
+          Metodo: <b>OLS</b> (minimi quadrati ordinari)<br>
+          Banda 80%: <b>ŷ ± 1.28 · DS<sub>res</sub></b><br>
+          Intervallo 95%: <b>ŷ ± 1.96 · DS<sub>res</sub></b><br>
+          <div style="margin-top:10px;color:var(--ink3)">
+            θ<sub>dec</sub> = g + m / 60<br>
+            Analisi: <b>Python 3</b> (numpy, scipy.stats)<br>
+            Interfaccia: <b>HTML5 / CSS3 / JavaScript</b>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><div class="ct">Parametri di regressione</div>
+        <table><tr><th>Confronto</th><th>m</th><th>b</th><th>r</th><th>DS<sub>res</sub></th></tr>${rows}</table>
+      </div>
+      <div class="card"><div class="ct">Statistiche descrittive</div>
+        <table><tr><th>Struttura</th><th>Media</th><th>DS</th><th>n</th></tr>${drows}</table>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('app').innerHTML =
+  planeBlock('vpi') + planeBlock('mdi') + vizSection() + methodSection() +
+  `<footer>Strumento di supporto alla pianificazione preoperatoria · Non sostituisce la valutazione clinica individuale<br>
+   Correlazione significativa nel piano buccopalatale (p < 0.001, r = 0.775–0.845) · Piano mesiodistale: integrare con analisi protesica</footer>`;
+
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+const OX=130,OY=195,L=130;
+const toXY=a=>{const r=(90-a)*Math.PI/180;return[OX+L*Math.cos(r),OY-L*Math.sin(r)];};
+function line(id,x1,y1,x2,y2){const e=document.getElementById(id);if(e){e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}}
+
+function draw(key){
+  const p=PLANES[key], x=parseFloat(document.getElementById('in-'+key).value);
+  if(isNaN(x))return;
+  document.getElementById('sl-'+key).value=x;
+  const [lo,hi]=p.range, span=hi-lo, pct=v=>Math.max(0,Math.min(100,(v-lo)/span*100));
+  ['11','21'].forEach(tt=>{
+    const pr=predict(p['t'+tt],x);
+    document.getElementById('f95-'+key+'-'+tt).style.cssText=`left:${pct(pr.lo95)}%;right:${100-pct(pr.hi95)}%`;
+    document.getElementById('f80-'+key+'-'+tt).style.cssText=`left:${pct(pr.lo80)}%;right:${100-pct(pr.hi80)}%`;
+    document.getElementById('cen-'+key+'-'+tt).style.left=pct(pr.c)+'%';
+    set('c-'+key+'-'+tt,pr.c.toFixed(1));
+    set('lo80-'+key+'-'+tt,pr.lo80.toFixed(1)+'°'); set('hi80-'+key+'-'+tt,pr.hi80.toFixed(1)+'°');
+    set('lo95-'+key+'-'+tt,pr.lo95.toFixed(1)+'°'); set('hi95-'+key+'-'+tt,pr.hi95.toFixed(1)+'°');
+  });
+  const c=toXY(x), [a1,a2]=toXY(predict(p.t11,x).c), [b1,b2]=toXY(predict(p.t21,x).c);
+  line(key+'-cnp',OX,OY,c[0],c[1]);
+  line(key+'-11',OX-20,OY,a1-20,a2);
+  line(key+'-21',OX+20,OY,b1+20,b2);
+}
+
+['vpi','mdi'].forEach(key=>{
+  const inp=document.getElementById('in-'+key), sl=document.getElementById('sl-'+key);
+  inp.addEventListener('input',()=>draw(key));
+  sl.addEventListener('input',()=>{inp.value=parseFloat(sl.value).toFixed(1);draw(key);});
+  draw(key);
+});
+</script>
+</body>
+</html>
